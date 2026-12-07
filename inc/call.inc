@@ -1,22 +1,28 @@
-sys_read       equ 0
-sys_write      equ 1
-sys_open       equ 2
-sys_close      equ 3
-sys_stat       equ 4
-sys_fstat      equ 5
-sys_lstat      equ 6
-sys_poll       equ 7
-sys_lseek      equ 8
-sys_mmap       equ 9
-sys_mprotect   equ 10
-sys_munmap     equ 11
-sys_brk        equ 12
-sys_ioctl      equ 16
-sys_exit       equ 60
+sys_read            equ 0
+sys_write           equ 1
+sys_open            equ 2
+sys_close           equ 3
+sys_stat            equ 4
+sys_fstat           equ 5
+sys_lstat           equ 6
+sys_poll            equ 7
+sys_lseek           equ 8
+sys_mmap            equ 9
+sys_mprotect        equ 10
+sys_munmap          equ 11
+sys_brk             equ 12
+sys_ioctl           equ 16
+sys_gettime         equ 228
+sys_nanosleep       equ 230
+sys_exit            equ 60
 
 stdin  equ 0
 stdout equ 1
 stderr equ 2
+
+EINTR equ 4 ; Interrupted system call
+
+CLOCK_MONOTONIC equ 1
 
 ; @macro syscall function
 ; 默认不保存寄存器，调用者根据自己的选择进行保护
@@ -94,3 +100,4 @@ macro fcall function, [args] {
     common
         call function
 }
+
