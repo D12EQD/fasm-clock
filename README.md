@@ -1,8 +1,7 @@
 ## A small fasm clock
 
-fsat start
+Quickly start
 ```
 make all
 ./build/main 10
 ```
-
