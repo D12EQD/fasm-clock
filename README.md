@@ -1,2 +1,8 @@
-## Fasm Function Macro is ALL you need
+## A small fasm clock
+
+fsat start
+```
+make all
+./build/main 10
+```
 
